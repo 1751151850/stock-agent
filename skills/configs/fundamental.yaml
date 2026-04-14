@@ -1,0 +1,39 @@
+# skills/configs/fundamental.yaml
+name: 基本面筛选
+description: 基于财务指标筛选优质股票
+version: "1.0"
+
+rules:
+  - name: 盈利能力
+    conditions:
+      - metric: ROE
+        operator: ">="
+        value: 15
+        period: "连续3年"
+      - metric: 净利润增长率
+        operator: ">="
+        value: 10
+
+  - name: 估值合理
+    conditions:
+      - metric: PE
+        operator: "<="
+        value: "行业平均"
+      - metric: PB
+        operator: "<="
+        value: 3
+
+  - name: 财务健康
+    conditions:
+      - metric: 资产负债率
+        operator: "<="
+        value: 60
+      - metric: 经营性现金流
+        operator: ">"
+        value: 0
+        period: "连续3年"
+
+scoring:
+  盈利能力: 0.4
+  估值合理: 0.3
+  财务健康: 0.3
