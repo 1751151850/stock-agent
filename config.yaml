@@ -1,0 +1,18 @@
+# stock-agent/config.yaml
+llm:
+  # 可选: openai 或 anthropic
+  provider: "openai"
+  # OpenAI 配置
+  openai:
+    api_key: "${OPENAI_API_KEY}"
+    model: "gpt-4o"
+  # Anthropic 配置
+  anthropic:
+    api_key: "${ANTHROPIC_API_KEY}"
+    model: "claude-sonnet-4-20250514"
+
+cache:
+  enabled: true
+  directory: "cache"
+  # 缓存过期时间（秒），默认当天有效
+  ttl: 86400
